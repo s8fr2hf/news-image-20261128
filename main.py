@@ -1,34 +1,46 @@
 #!/usr/bin/env python3
-"""Entry point: copy the already-rendered entry.png to /output.
+"""Publish the pre-rendered poster for the make.fun grading run.
 
-Standard library only. The poster is rendered at build time by render.py
-(Pillow); this program only copies the finished image, so the run is
-deterministic and byte-identical every time.
+The poster is already rendered (entry.png, produced by render.py with
+Pillow during the build). This entry point only copies that finished
+image into the grading output directory, using the standard library
+alone so it runs in a bare-Python sandbox.
+
+Output directory: $MAKEFUN_OUTPUT_DIR when set, otherwise /output.
+Only the directory's *contents* are cleared; the directory itself is
+never removed. The copied file is made world-readable (0644).
 """
 
 import os
 import shutil
-import sys
+import stat
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
+
+def _empty_dir(path):
+    """Remove everything inside path, leaving path itself in place."""
+    for name in os.listdir(path):
+        target = os.path.join(path, name)
+        if os.path.isdir(target) and not os.path.islink(target):
+            shutil.rmtree(target)
+        else:
+            os.unlink(target)
 
 
 def main():
+    base = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(base, "entry.png")
+    if not os.path.isfile(source):
+        raise SystemExit("entry.png not found next to main.py: " + source)
+
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
-    # Clear the contents of the output directory, never the directory itself.
-    for name in os.listdir(out_dir):
-        path = os.path.join(out_dir, name)
-        if os.path.isdir(path) and not os.path.islink(path):
-            shutil.rmtree(path)
-        else:
-            os.unlink(path)
+    _empty_dir(out_dir)
+
     dest = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(SRC, dest)
-    os.chmod(dest, 0o644)
-    print("wrote", dest)
+    shutil.copyfile(source, dest)
+    os.chmod(dest, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    print("copied entry.png to", dest)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

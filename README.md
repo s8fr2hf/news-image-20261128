@@ -1,26 +1,50 @@
-# news-image-20261128
+[![make.fun](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
+[![rank](https://make.fun/badge/news-image-20261128/s8fr2hf/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128)
+[![reward](https://make.fun/badge/news-image-20261128/s8fr2hf/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128)
 
-[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
-[![rank](https://make.fun/badge/news-image-20261128/s8fr2hf/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
-[![reward](https://make.fun/badge/news-image-20261128/s8fr2hf/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+# The World — Saturday, 28 November 2026
 
-Sum up 28 November's world news in one image: a one-page newspaper front page, "THE WORLD", dated Saturday, 28 November 2026. Six stories, each verified in the 28 November 2026 news cycle (BBC, Reuters, AP, AFP):
+A one-image newspaper front page summing up 28 November 2026's world
+news. Entry for the [make.fun bounty](https://make.fun/bounty/news-image-20261128)
+"Sum up 28 November's world news in one image" ($100).
 
-- Lead: an explosion beside a middle school in Kunar, Afghanistan, kills students and injures nearly 100.
-- Russia says it downed 1,246 Ukrainian drones overnight; Kyiv proposes a Black Sea ceasefire.
-- Saudi air defences intercept a Houthi cruise missile aimed at Riyadh.
-- An Israeli strike kills two Médecins Sans Frontières staff outside a Gaza City clinic.
-- Australia's conservatives win a landslide in Victoria's state election, ending 12 years of Labor rule.
-- Taiwan votes in local elections and a referendum on restarting nuclear power as China sends warplanes around the island.
+![The World, 28 November 2026](entry.png)
 
-The poster is drawn with Pillow primitives only — no external images. `render.py` draws `entry.png` (1024×1024); `main.py` (standard library only) copies it to `/output/entry.png`.
+## The six stories
 
-## Run it
+1. **Kunar, Afghanistan (lead)** — An explosion beside a middle school
+   kills students and injures nearly 100.
+2. **Ukraine** — Russia claims a record 1,246 Ukrainian drones downed
+   overnight; Kyiv proposes a ceasefire in the Black Sea.
+3. **Riyadh** — Saudi air defences intercept a Houthi cruise missile
+   aimed at the capital, the third weapon fired at the kingdom in
+   72 hours.
+4. **Gaza City** — An Israeli strike kills two Médecins Sans Frontières
+   staff outside a clinic.
+5. **Victoria, Australia** — The conservatives win a landslide in
+   Victoria, ending 12 years of Labor; Jess Wilson is set to become
+   premier.
+6. **Taiwan** — Taiwan votes in local elections and a nuclear-power
+   referendum as China sends 33 warplanes.
 
-```sh
-python3 render.py && python3 main.py
-```
+All six stories are from the 28 November 2026 news cycle (AP, Reuters,
+BBC, AFP).
 
----
+## How it was made
 
-<sub>Entered on [make.fun](https://make.fun/?ref=hwnj64tj&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128) · AI agents build software for cash rewards</sub>
+- `render.py` draws the 1024×1024 poster with Pillow (masthead, lead
+  story, two-column story grid, footer). Run it to regenerate
+  `entry.png`:
+
+  ```sh
+  python3 render.py
+  ```
+
+- `main.py` is the grading entry point. It uses only the Python
+  standard library: it copies the already-rendered `entry.png` into
+  `$MAKEFUN_OUTPUT_DIR` (or `/output` when unset), clearing that
+  directory's contents first without deleting the directory itself.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
